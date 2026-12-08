@@ -11,10 +11,15 @@ image plus:
 - common tools: git-lfs, curl, wget, jq, zip/unzip, xz, zstd, bzip2, rsync,
   file, ssh, gnupg, netcat, dig, ping, sqlite3, python3 with venv and pip;
 - Docker Compose;
-- the libraries Playwright's Chromium needs, fonts and xvfb;
+- Google Chrome (`/usr/bin/google-chrome`), the libraries and fonts
+  Playwright's Chromium needs, and xvfb;
 - Rust: rustup and the current stable toolchain with rustfmt and clippy;
 - Go, the current release at build time;
-- `postgresql-client-18` from the PostgreSQL apt repository;
+- Node 26 (in `/opt/hostedtoolcache` via `AGENT_TOOLSDIRECTORY` so
+  `actions/setup-node` hits the local tool cache under ARC's `/home/runner/_work`
+  mount, and linked on `PATH`) and `pnpm`;
+- `postgresql-18` (server, client and contrib extensions, with no default
+  cluster running) from the PostgreSQL apt repository;
 - a UTF-8 locale (`LANG=C.UTF-8`), which Erlang, Python and others expect;
 - `/run/lock` (`/var/lock` points there), which only a booted system creates.
   ARC's Docker-in-Docker mode mounts a volume over `/var/run`, which hides it;
