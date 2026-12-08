@@ -18,7 +18,7 @@ image plus:
 - Node 26 (in `/opt/hostedtoolcache` via `AGENT_TOOLSDIRECTORY` so
   `actions/setup-node` hits the local tool cache under ARC's `/home/runner/_work`
   mount, and linked on `PATH`) and `pnpm`;
-- `postgresql-18` (server, client and contrib extensions, with no default
+- `postgresql-19` (server, client and contrib extensions, with no default
   cluster running) from the PostgreSQL apt repository;
 - a UTF-8 locale (`LANG=C.UTF-8`), which Erlang, Python and others expect;
 - `/run/lock` (`/var/lock` points there), which only a booted system creates.

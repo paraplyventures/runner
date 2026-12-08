@@ -8,7 +8,7 @@ FROM ghcr.io/actions/actions-runner:${RUNNER_VERSION}
 USER root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG POSTGRES_MAJOR=18
+ARG POSTGRES_MAJOR=19
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       ca-certificates curl gnupg lsb-release \
